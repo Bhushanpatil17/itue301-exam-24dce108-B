@@ -52,9 +52,7 @@ export default function LoginPage() {
       <div className="card">
         <h2>{isRegister ? 'Create Customer Account' : 'SwiftParcel Login'}</h2>
 
-        {error && (
-          <p style={{ color: '#dc2626', fontSize: '14px' }}>{error}</p>
-        )}
+        {error && <p className="error-text">{error}</p>}
 
         <form onSubmit={handleSubmit}>
           {isRegister && (

@@ -83,17 +83,9 @@ export default function BookParcelPage() {
       <div className="card">
         <h2>Book a Parcel</h2>
 
-        {error && <p style={{ color: '#dc2626' }}>{error}</p>}
+        {error && <p className="error-text">{error}</p>}
         {bookedTrackingId && (
-          <div
-            style={{
-              backgroundColor: '#dcfce7',
-              color: '#166534',
-              padding: '10px 12px',
-              borderRadius: '6px',
-              marginBottom: '12px',
-            }}
-          >
+          <div className="success-box">
             Parcel booked! Tracking ID: <strong>{bookedTrackingId}</strong>
           </div>
         )}
@@ -151,9 +143,9 @@ export default function BookParcelPage() {
             </select>
           </div>
 
-          <p style={{ fontSize: '16px', fontWeight: 600 }}>
+          <div className="estimate-box">
             Estimated charge: ₹{estimate}
-          </p>
+          </div>
 
           <button type="submit" className="btn" disabled={loading}>
             {loading ? 'Booking...' : 'Book Parcel'}

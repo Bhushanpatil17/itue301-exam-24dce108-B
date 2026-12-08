@@ -11,50 +11,40 @@ export default function NavBar() {
   };
 
   return (
-    <nav
-      style={{
-        backgroundColor: '#0f172a',
-        color: '#ffffff',
-        padding: '12px 24px',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-      }}
-    >
-      <div style={{ display: 'flex', gap: '16px', alignItems: 'center' }}>
-        <strong style={{ fontSize: '18px' }}>SwiftParcel</strong>
+    <nav className="navbar">
+      <div className="nav-left">
+        <span className="brand">SwiftParcel</span>
+
         {!token && (
-          <Link to="/" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
+          <Link to="/" className="nav-link">
             Login
           </Link>
         )}
+
         {token && role === 'customer' && (
           <>
-            <Link to="/book" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
+            <Link to="/book" className="nav-link">
               Book Parcel
             </Link>
-            <Link to="/my-parcels" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
+            <Link to="/my-parcels" className="nav-link">
               My Parcels
             </Link>
           </>
         )}
+
         {token && role === 'agent' && (
-          <Link to="/agent" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
+          <Link to="/agent" className="nav-link">
             Agent Panel
           </Link>
         )}
       </div>
 
       {token && (
-        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-          <span style={{ fontSize: '14px', color: '#cbd5e1' }}>
+        <div className="nav-right">
+          <span className="user-tag">
             {customer?.name} ({role})
           </span>
-          <button
-            onClick={handleLogout}
-            className="btn"
-            style={{ backgroundColor: '#475569', padding: '6px 12px' }}
-          >
+          <button onClick={handleLogout} className="btn btn-secondary">
             Logout
           </button>
         </div>

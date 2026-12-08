@@ -119,7 +119,7 @@ export default function MyParcelsPage() {
       </div>
 
       {loading && <p>Loading your parcels...</p>}
-      {error && <p style={{ color: '#dc2626' }}>{error}</p>}
+      {error && <p className="error-text">{error}</p>}
 
       {!loading && !error && filteredParcels.length === 0 && (
         <div className="card">
