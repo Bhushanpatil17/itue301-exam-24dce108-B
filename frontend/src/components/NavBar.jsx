@@ -28,7 +28,7 @@ export default function NavBar() {
             Login
           </Link>
         )}
-        {token && (
+        {token && role === 'customer' && (
           <>
             <Link to="/book" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
               Book Parcel
@@ -36,12 +36,12 @@ export default function NavBar() {
             <Link to="/my-parcels" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
               My Parcels
             </Link>
-            {role === 'agent' && (
-              <Link to="/agent" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
-                Agent Panel
-              </Link>
-            )}
           </>
+        )}
+        {token && role === 'agent' && (
+          <Link to="/agent" style={{ color: '#e2e8f0', textDecoration: 'none' }}>
+            Agent Panel
+          </Link>
         )}
       </div>
 

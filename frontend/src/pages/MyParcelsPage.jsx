@@ -32,6 +32,11 @@ export default function MyParcelsPage() {
           return;
         }
 
+        if (res.status === 403) {
+          setError('Only customer accounts can view booked parcels.');
+          return;
+        }
+
         if (!res.ok) {
           throw new Error('Failed to fetch parcels');
         }
